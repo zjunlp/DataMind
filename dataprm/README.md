@@ -12,7 +12,6 @@
 
 - 👀 [Overview](#overview)
 - 🔧 [Installation](#installation)
-- 💻 [Training](#Training)
 - 🧐 [Evaluation](#evaluation)
 - ✍️ [Citation](#citation)
 ---
@@ -27,9 +26,9 @@ To address this gap, we introduce **DataPRM**, a novel environment-aware generat
 1. Acts as an **active verifier**, autonomously interacting with the execution environment to probe intermediate states and uncover silent errors.
 2. Employs a **reflection-aware ternary reward strategy** that distinguishes between correctable grounding errors and irrecoverable mistakes.
 
-We design a scalable pipeline to construct over **8K high-quality training instances** for **DataPRM** via diversity-driven trajectory generation and knowledge-augmented step-level annotation.
+We design a scalable pipeline to construct over **7K high-quality training instances** for **DataPRM** via diversity-driven trajectory generation and knowledge-augmented step-level annotation.
 
-Experimental results demonstrate that **DataPRM** improves downstream policy LLMs by **7.21%** on ScienceAgentBench and **11.28%** on DABStep using Best-of-N inference.
+Experimental results demonstrate that **DataPRM** achieves relative gains over majority voting of 11.1% in ScienceAgentBench success rate and 7.6% in DABStep accuracy.
 
 Notably, with only **4B parameters**, **DataPRM** outperforms strong baselines and exhibits robust generalizability across diverse Test-Time Scaling strategies. Furthermore, integrating **DataPRM** into Reinforcement Learning yields substantial gains over outcome-reward baselines, achieving **78.73%** on DABench and **64.84%** on TableBench, validating the effectiveness of process reward supervision.
 
@@ -44,17 +43,6 @@ We recommend using separate conda environments for different components to avoid
 - GPU with CUDA support (recommended: CUDA 12.6)
 
 ### Environment Setup
-
-**SFT Training**
-
-We use the **[ms-swift](https://github.com/modelscope/ms-swift)** (v3.11.0.dev0) framework for supervised fine-tuning.
-
-```bash
-cd ms-swift
-pip install -e .
-pip install deepspeed
-pip install liger-kernel
-```
 
 **Deployment**
 
@@ -73,25 +61,6 @@ pip install -r requirements.txt
 # For ScienceAgentBench evaluation, we recommend creating a separate environment
 pip install -r requirements-sab.txt
 conda install -c conda-forge gdal
-```
-
-
-## 💻 Training
-
-### SFT Training
-Our model training was completed using the powerful and user-friendly **[ms-swift](https://github.com/modelscope/ms-swift)** (3.11.0.dev0), which provided us with an efficient fine-tuning workflow.
-
-#### 1. Training Data
-
-The training datasets are available in huggingface [dataprm-dabstep](https://huggingface.co/datasets/zjunlp/DataPRM-DABStep), [dataprm-scienceagentbench](https://huggingface.co/datasets/zjunlp/DataPRM-ScienceAgentBench). Download them and place the file at `ms-swift/data`.
-
-#### 2. Launch Training
-
-Use the following command to start training.
-
-```bash
-cd ms-swift
-bash train.sh
 ```
 
 ## 🧐 Evaluation

@@ -27,6 +27,8 @@
 <div align=center><img src="./figs/architecture.png" width="100%" height="60%" /></div>
 
 ## 📢 News
+- **[2026-12]** 🎉🎉🎉 Our paper "Unsupervised Skill Discovery for Agentic Data Analysis" has been accepted to WSDM 2027.
+
 - **[2026-08]** 🎉🎉🎉 Our paper "LongDS-Bench: On the Failure of Long-Horizon Agentic Data Analysis" has been accepted to EMNLP 2026.
 
 - **[2026-07]** 🚀 We released two technical blogs [evaluating Codex’s real-world data analysis capabilities](https://huggingface.co/blog/Ningyu/codex-data-analysis) and [exploring how reusable Skills can improve its reliability on unseen tasks](https://huggingface.co/blog/Ningyu/skills-improve-codex-data-analysis).
@@ -61,7 +63,7 @@ This repository hosts multiple data analysis projects. The table below provides 
 | **DataMind**          | Scalable data synthesis and agent training recipe for building generalist data-analytic agents               | [ICLR 2026](https://arxiv.org/abs/2509.25084) | [DataMind.md](./datamind/README.md)                   |
 | **DataPRM**           | Environment-aware process reward model for reliable multi-step data analysis                                 | [KDD 2026](https://arxiv.org/abs/2604.24198)     | [DataPRM.md](./dataprm/README.md)                     |
 | **LongDS-Bench**      | Long-horizon benchmark for evaluating analytical state management in multi-turn data analysis                | [EMNLP 2026](https://arxiv.org/abs/2605.30434)     | [LongDS-Bench.md](./longds/README.md)           |
-| **DataCOPE**          | Unsupervised verifier-guided skill discovery framework for data-analytic agents. Meanwhile, we also provide a [User-Friendly Framework](./datacope/general/README.md) for generating data analysis skills.                             | [arXiv](https://arxiv.org/abs/2606.06416)     | [DataCOPE.md](./datacope/README.md)                   |
+| **DataCOPE**          | Unsupervised verifier-guided skill discovery framework for data-analytic agents. Meanwhile, we also provide a [User-Friendly Framework](./datacope/general/README.md) for generating data analysis skills.                             | [WSDM 2027](https://arxiv.org/abs/2606.06416)     | [DataCOPE.md](./datacope/README.md)                   |
 
 
 ## 🎉Contributors
