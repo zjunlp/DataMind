@@ -12,6 +12,7 @@
 
 - 👀 [Overview](#overview)
 - 🔧 [Installation](#installation)
+- 💻 [Training](#Training)
 - 🧐 [Evaluation](#evaluation)
 - ✍️ [Citation](#citation)
 ---
@@ -44,6 +45,17 @@ We recommend using separate conda environments for different components to avoid
 
 ### Environment Setup
 
+**SFT Training**
+
+We use the **[ms-swift](https://github.com/modelscope/ms-swift)** (v3.11.0.dev0) framework for supervised fine-tuning.
+
+```bash
+cd ms-swift
+pip install -e .
+pip install deepspeed
+pip install liger-kernel
+```
+
 **Deployment**
 
 We recommend deploying DataPRM with vLLM.
@@ -61,6 +73,25 @@ pip install -r requirements.txt
 # For ScienceAgentBench evaluation, we recommend creating a separate environment
 pip install -r requirements-sab.txt
 conda install -c conda-forge gdal
+```
+
+
+## 💻 Training
+
+### SFT Training
+Our model training was completed using the powerful and user-friendly **[ms-swift](https://github.com/modelscope/ms-swift)** (3.11.0.dev0), which provided us with an efficient fine-tuning workflow.
+
+#### 1. Training Data
+
+The training datasets are available in huggingface [dataprm-dabstep](https://huggingface.co/datasets/zjunlp/DataPRM-DABStep), [dataprm-scienceagentbench](https://huggingface.co/datasets/zjunlp/DataPRM-ScienceAgentBench). Download them and place the file at `ms-swift/data`.
+
+#### 2. Launch Training
+
+Use the following command to start training.
+
+```bash
+cd ms-swift
+bash train.sh
 ```
 
 ## 🧐 Evaluation
